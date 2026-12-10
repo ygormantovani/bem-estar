@@ -3,6 +3,7 @@ import { Sparkles, UserRound, Cpu, Armchair, ShieldCheck, Leaf, ArrowUpRight } f
 import Reveal from "@/components/Reveal";
 import Media from "@/components/Media";
 import CTA from "@/components/CTA";
+import ProcedimentosDiagonal from "@/components/ProcedimentosDiagonal";
 import { site, wa } from "@/config/site";
 
 const diferenciais = [
@@ -64,6 +65,9 @@ export default function Home() {
           </Reveal>
         ))}
       </section>
+
+      {/* PROCEDIMENTOS — scroll diagonal */}
+      <ProcedimentosDiagonal />
 
       {/* DIFERENCIAIS */}
       <section className="bg-nude/50 py-24">

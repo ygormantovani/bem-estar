@@ -1,0 +1,41 @@
+/* Cores da marca. Para o preto puro do modelo: --fundo:#0a0a0a; --texto:#fffde2 */
+.proc { --fundo: #292522; --texto: #F9F7F3; --px: clamp(12px, 2.8vw, 32px); background: var(--fundo); color: var(--texto); }
+html:has(.team-scroll) { scroll-behavior: auto; }
+
+.curiosity-reel { position: relative; height: 100svh; overflow: hidden; background: radial-gradient(circle at 50% 40%, rgb(216 195 165 / .12), transparent 35%), var(--fundo); }
+.curiosity-reel-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(645px, 92vw); margin: 0; text-align: center; font: 600 clamp(48px, 8.8vw, 88px)/1 var(--font-serif), Georgia, serif; letter-spacing: -.02em; }
+.proc-skip { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); font-size: 13px; text-decoration: underline; white-space: nowrap; }
+
+.team-scroll { position: relative; height: 100svh; background: var(--fundo); --scroll-velocity: 0; }
+.team-content { position: relative; width: 100%; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 0 var(--px); isolation: isolate; }
+.team-index { position: absolute; top: max(88px, min(9.8vw, 92px)); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; white-space: nowrap; font-size: 13px; z-index: 8; }
+.team-index-number { opacity: .62; }
+
+.team-cards { --width: min(504px, 39vw, 62vh); --height: min(550px, 42.5vw, 67.5vh); --stack-gap: clamp(18px, 2.2vw, 32px); column-gap: var(--stack-gap); position: relative; width: var(--width); height: var(--height); z-index: 3; }
+.team-card { position: absolute; inset: 0; overflow: hidden; background: #3a332e; will-change: transform; }
+.team-card-scene { position: relative; width: 100%; height: 100%; overflow: clip; }
+.team-card-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); opacity: .3; transform: translate(calc(var(--scroll-velocity) * .9px), calc(var(--scroll-velocity) * .9px)) scale(1.1); transition: filter 1.4s ease, opacity 1.4s ease; }
+.team-card.is-active .team-card-image { filter: grayscale(0); opacity: 1; }
+
+.team-info { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.team-description { position: absolute; top: clamp(180px, 26vh, 267px); right: clamp(24px, 6vw, 100px); width: min(260px, calc(100vw - 48px)); font-size: clamp(14px, 1.2vw, 17px); line-height: 1.4; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .7s, transform .7s, visibility .7s; }
+.team-description.is-active { opacity: 1; visibility: visible; transform: none; }
+.team-description h3 { font: 600 clamp(22px, 2vw, 30px)/1.1 var(--font-serif), Georgia, serif; margin-bottom: 10px; }
+.team-description a { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 4px; pointer-events: auto; }
+
+.team-counter { position: absolute; bottom: clamp(48px, 8vh, 76px); left: clamp(30px, 8vw, 140px); z-index: 5; pointer-events: none; font: 600 clamp(120px, 16.6vw, 240px)/.9 var(--font-sans), sans-serif; letter-spacing: -.03em; }
+.team-counter-value { display: block; min-width: 1.18em; font-variant-numeric: tabular-nums; }
+.team-note { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 11px; opacity: .6; white-space: nowrap; z-index: 6; }
+
+@media (max-width: 1199px) {
+  .team-cards { --width: min(74vw, 333px, 42vh); --height: min(81vw, 364px, 46vh); margin-top: -8vh; }
+  .team-description { top: auto; right: auto; left: 50%; bottom: 84px; width: min(86vw, 360px); text-align: center; font-size: 13px; translate: -50% 0; }
+  .team-description h3 { margin-bottom: 6px; font-size: 22px; }
+  .team-description a { margin-top: 6px; }
+  .team-counter { bottom: auto; top: clamp(100px, 14vh, 130px); left: var(--px); font-size: clamp(58px, 18vw, 100px); opacity: .42; }
+}
+@media (max-width: 767px) {
+  .team-cards { --width: min(78vw, 255px, 36vh); --height: min(calc(var(--width) * 1.09), 38vh); margin-top: -12vh; }
+}
+/* Quem pede menos movimento não vê a animação (as páginas de categoria têm tudo) */
+@media (prefers-reduced-motion: reduce) { .proc { display: none; } }

@@ -13,7 +13,13 @@ export const site = {
   endereco: "", // PROVISÓRIO: ex.: "Rua X, 123 - Bairro, Cidade - UF"
   horario: "Horários a definir", // PROVISÓRIO
   // Caminhos das fotos (coloque os arquivos em /public/images). Vazio = moldura elegante sem foto.
-  imagens: { hero: "", facial: "", corporal: "", experiencia: "" },
+  imagens: {
+    // Fotos ILUSTRATIVAS (Pexels). Troque por fotos reais da clínica quando tiver.
+    hero: "https://images.pexels.com/photos/5069455/pexels-photo-5069455.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    facial: "https://images.pexels.com/photos/14256896/pexels-photo-14256896.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    corporal: "https://images.pexels.com/photos/10893343/pexels-photo-10893343.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    experiencia: "", // ambiente: use somente foto real da clínica
+  },
 };
 
 /** Gera o link do WhatsApp já com mensagem preenchida. */
